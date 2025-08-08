@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "noImplicitReturns": true,
+    "noUnusedLocals": false,
+    "outDir": "lib",
+    "sourceMap": true,
+    "target": "ES2022",
+    "strict": true
+  },
+  "compileOnSave": true,
+  "include": ["src"]
+}

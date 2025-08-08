@@ -1,0 +1,19 @@
+# Xcode
+DerivedData/
+*.xcworkspace/
+*.xcuserdatad/
+xcuserdata/
+*.xcscmblueprint
+
+# SPM
+.build/
+
+# Firebase
+GoogleService-Info.plist
+
+# Swift Package Manager checkouts
+Packages/
+
+# Functions
+/functions/lib/
+/functions/node_modules/

@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+    function isPairMember(pairId) {
+      return exists(/databases/$(database)/documents/pairs/$(pairId)) &&
+             get(/databases/$(database)/documents/pairs/$(pairId)).data.members[request.auth.uid] == true;
+    }
+
+    match /users/{uid} {
+      allow read: if isSignedIn() && uid == request.auth.uid;
+      allow write: if isSignedIn() && uid == request.auth.uid;
+    }
+
+    match /pairs/{pairId} {
+      allow read, write: if isSignedIn() && isPairMember(pairId);
+    }
+
+    match /moods/{pairId}/entries/{uid} {
+      allow read, write: if isSignedIn() && isPairMember(pairId) && (uid == request.auth.uid || request.method == 'get');
+    }
+
+    match /plans/{pairId}/items/{planId} {
+      allow read, write: if isSignedIn() && isPairMember(pairId);
+    }
+  }
+}
